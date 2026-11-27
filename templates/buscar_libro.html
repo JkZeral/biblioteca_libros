@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar libro - Biblioteca{% endblock %}
+{% block body_class %}pagina-buscar{% endblock %}
+
+{% block content %}
+<main class="contenedor">
+    <div class="tarjeta">
+        <h2>Buscar libro por ID</h2>
+
+        <label for="idBuscar">ID del libro</label>
+        <input type="number" id="idBuscar" min="1" placeholder="Ej. 1">
+
+        <button onclick="buscarLibro()">Buscar libro</button>
+
+        <h3>Resultado de la búsqueda</h3>
+
+        <p id="resultadoBusqueda">Sin resultados todavía.</p>
+    </div>
+</main>
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='biblioteca.js') }}"></script>
+{% endblock %}

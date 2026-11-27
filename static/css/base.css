@@ -1,0 +1,443 @@
+/* ============================================================
+   base.css — ÚNICO archivo de estilos del proyecto.
+   Se carga una sola vez desde templates/base.html y se aplica
+   a todas las páginas por herencia de plantillas.
+   Conserva la paleta y el estilo originales de cada página.
+   ============================================================ */
+
+:root {
+    --fondo: #eef2f7;
+    --superficie: #ffffff;
+    --borde: #d7dee8;
+    --texto: #1f2937;
+    --texto-suave: #5b6b81;
+    --acento: #1d4ed8;
+    --acento-oscuro: #1e40af;
+    --exito: #047857;
+    --peligro: #dc2626;
+    --peligro-oscuro: #b91c1c;
+    --radio: 10px;
+    --sombra: 0 6px 18px rgba(15, 23, 42, 0.08);
+    --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--fuente);
+    background: linear-gradient(180deg, #eef2f7 0%, #e3e9f2 100%);
+    color: var(--texto);
+    line-height: 1.55;
+}
+
+/* ---------- Barra de navegación (compartida) ---------- */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    background: #0f172a;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+}
+
+.nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.nav a.activo {
+    background: var(--acento);
+    color: #ffffff;
+}
+
+.nav-usuario {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+}
+
+.nav-usuario strong { color: #ffffff; }
+
+.nav-usuario a {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #475569;
+}
+
+/* ---------- Avisos flash ---------- */
+.flashes {
+    max-width: 1000px;
+    margin: 1.25rem auto 0;
+    padding: 0 1.25rem;
+}
+
+.alert {
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.alert-info    { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+
+/* ---------- Tipografía y formularios (compartidos) ---------- */
+h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texto-suave);
+}
+
+.subtitulo {
+    margin: 0 0 1.5rem;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: #f8fafc;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--acento);
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.1rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover { background: var(--acento-oscuro); }
+button:active { transform: translateY(1px); }
+
+a.volver {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--acento);
+    text-decoration: none;
+}
+
+a.volver:hover { text-decoration: underline; }
+
+/* ============================================================
+   Bienvenida (después del login)
+   ============================================================ */
+.bienvenida {
+    max-width: 860px;
+    margin: 2.5rem auto;
+    padding: 0 1rem 3rem;
+}
+
+.hero {
+    background: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2.25rem;
+}
+
+.hero h1 { font-size: 2rem; }
+
+.bienvenido {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--acento);
+}
+
+/* ============================================================
+   Página principal: solo el formulario de acceso (sin navbar)
+   ============================================================ */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.login-caja {
+    width: 100%;
+    max-width: 420px;
+    background: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 2rem;
+}
+
+.login-caja h1,
+.login-caja .subtitulo {
+    text-align: center;
+}
+
+.login-caja .subtitulo { margin-bottom: 1.5rem; }
+.login-caja .alert { margin-bottom: 1rem; }
+
+.pista {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.pista code {
+    background: #f1f5f9;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+}
+
+/* Mensaje de respuesta de registrarLibro() / registrarPrestamo() */
+#mensaje {
+    min-height: 1.4em;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--exito);
+}
+
+.pagina-prestamos #mensaje {
+    margin: -0.75rem 0 1.5rem;
+}
+
+/* ============================================================
+   /libros  (body.pagina-listas)
+   ============================================================ */
+body.pagina-listas { background: var(--fondo); }
+
+.pagina-listas .contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+#btnListar { margin-bottom: 1.25rem; }
+
+.pagina-listas table,
+.pagina-prestamos table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--superficie);
+}
+
+.pagina-listas table {
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.pagina-listas thead th,
+.pagina-prestamos thead th {
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.8rem 1rem;
+}
+
+.pagina-prestamos thead th { padding: 0.75rem 0.9rem; }
+
+.pagina-listas tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+.pagina-prestamos tbody td {
+    padding: 0.7rem 0.9rem;
+    border-top: 1px solid var(--borde);
+    font-size: 0.92rem;
+}
+
+.pagina-listas tbody tr:nth-child(even),
+.pagina-prestamos tbody tr:nth-child(even) { background: #f8fafc; }
+
+.pagina-listas tbody tr:hover,
+.pagina-prestamos tbody tr:hover { background: #eff6ff; }
+
+.pagina-listas tbody a {
+    color: var(--acento);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-listas tbody a:hover { text-decoration: underline; }
+
+.pagina-listas tbody button,
+.pagina-prestamos tbody button {
+    background: var(--peligro);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.7rem;
+}
+
+.pagina-listas tbody button:hover,
+.pagina-prestamos tbody button:hover { background: var(--peligro-oscuro); }
+
+.pagina-prestamos td[colspan] {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 1.25rem;
+}
+
+/* ============================================================
+   Formularios: registrar y modificar  (body.pagina-form)
+   ============================================================ */
+.contenedor {
+    max-width: 520px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+.tarjeta {
+    background: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.75rem;
+}
+
+.pagina-form .contenedor { max-width: 480px; }
+
+.pagina-form input {
+    margin-bottom: 1rem;
+}
+
+.pagina-form input[readonly] {
+    background: #e9eef5;
+    color: var(--texto-suave);
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.pagina-form button { width: 100%; }
+
+/* ============================================================
+   /buscar-libro  (body.pagina-buscar)
+   ============================================================ */
+#resultadoBusqueda {
+    margin: 0;
+    min-height: 2.5rem;
+    padding: 1rem;
+    background: #f1f5f9;
+    border: 1px dashed var(--borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    white-space: pre-line;
+}
+
+/* ============================================================
+   /biblioteca  (body.pagina-prestamos)
+   ============================================================ */
+body.pagina-prestamos { background: var(--fondo); }
+
+.pagina-prestamos main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+.pagina-prestamos section {
+    background: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.pagina-prestamos form {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.pagina-prestamos label { margin-top: 0.5rem; }
+
+.pagina-prestamos button {
+    font-size: 0.9rem;
+    padding: 0.65rem 1.1rem;
+}
+
+#btnRegistrar { margin-top: 1rem; }
+
+.pagina-prestamos .tabla { overflow-x: auto; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+    .pagina-listas .contenedor {
+        padding: 1.25rem 0.85rem 2rem;
+    }
+
+    .pagina-listas table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .pagina-prestamos main { padding: 1.25rem 0.85rem 2rem; }
+    .pagina-prestamos section { padding: 1.15rem; }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida - Iniciar sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body class="login-page">
+
+<div class="login-caja">
+    <h1>Biblioteca</h1>
+    <p class="subtitulo">Bienvenido. Inicia sesión para acceder al sistema.</p>
+    
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }}" role="status">{{ mensaje }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('login') }}">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" maxlength="50" required
+               placeholder="admin" autocomplete="username">
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required
+               placeholder="123" autocomplete="current-password">
+
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <!----<p class="pista">Usuario de prueba: <code>admin</code> / contraseña <code>123</code>.</p>
+
+--->
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Biblioteca{% endblock %}</title>
+
+    <!-- ÚNICO CSS del proyecto: se hereda en todas las páginas -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    {# El JWT de la sesión se expone al JS para las peticiones a la API #}
+    <meta name="jwt-token" content="{{ session.get('access_token', '') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% if session.get('usuario') %}
+<!-- Barra de navegación única, heredada por TODAS las páginas del sistema -->
+<nav class="nav">
+    <a href="{{ url_for('bienvenida') }}"
+       class="{{ 'activo' if request.endpoint in ['inicio', 'bienvenida'] else '' }}">Inicio</a>
+
+    <a href="{{ url_for('lista_de_libros') }}"
+       class="{{ 'activo' if request.endpoint in ['lista_de_libros', 'pagina_modificar_libro', 'eliminar_libro_html'] else '' }}">Libros</a>
+
+    <a href="{{ url_for('registro_de_libros') }}"
+       class="{{ 'activo' if request.endpoint == 'registro_de_libros' else '' }}">Registrar</a>
+
+    <a href="{{ url_for('buscar_libro') }}"
+       class="{{ 'activo' if request.endpoint == 'buscar_libro' else '' }}">Buscar</a>
+
+    <a href="{{ url_for('pagina_biblioteca') }}"
+       class="{{ 'activo' if request.endpoint in ['pagina_biblioteca', 'devolver_prestamo_html', 'listado_de_prestamos'] else '' }}">Préstamos</a>
+
+    <span class="nav-usuario">
+        {% if session.get('usuario') %}
+            Hola, <strong>{{ session.usuario }}</strong>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        {% else %}
+            <a href="{{ url_for('bienvenida') }}#login">Iniciar sesión</a>
+        {% endif %}
+    </span>
+</nav>
+{% endif %}
+
+<!-- Mensajes flash generados en App.py -->
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+        <div class="flashes">
+            {% for categoria, mensaje in mensajes %}
+                <div class="alert alert-{{ categoria }}" role="status">{{ mensaje }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<!-- Cada plantilla hija pone aquí su <main> con sus clases de siempre -->
+{% block content %}{% endblock %}
+
+{% block js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de libros - Biblioteca{% endblock %}
+{% block body_class %}pagina-listas{% endblock %}
+
+{% block content %}
+<main class="contenedor">
+    <h1>Listado de libros</h1>
+    <p class="subtitulo">Consulta el inventario disponible en la biblioteca.</p>
+
+    <button id="btnListar" onclick="listarLibros()">Actualizar lista</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titulo</th>
+                <th>Autor</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaLibros"></tbody>
+    </table>
+</main>
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='biblioteca.js') }}"></script>
+{% endblock %}
