@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Biblioteca{% endblock %}</title>
 
-    <!-- ÚNICO CSS del proyecto: se hereda en todas las páginas -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
 
     {# El JWT de la sesión se expone al JS para las peticiones a la API #}
@@ -14,7 +13,6 @@
 <body class="{% block body_class %}{% endblock %}">
 
 {% if session.get('usuario') %}
-<!-- Barra de navegación única, heredada por TODAS las páginas del sistema -->
 <nav class="nav">
     <a href="{{ url_for('bienvenida') }}"
        class="{{ 'activo' if request.endpoint in ['inicio', 'bienvenida'] else '' }}">Inicio</a>
@@ -42,7 +40,8 @@
 </nav>
 {% endif %}
 
-<!-- Mensajes flash generados en App.py -->
+
+
 {% with mensajes = get_flashed_messages(with_categories=true) %}
     {% if mensajes %}
         <div class="flashes">
@@ -52,8 +51,16 @@
         </div>
     {% endif %}
 {% endwith %}
+<footer>
+    <p>Mi proyecto</p>
 
-<!-- Cada plantilla hija pone aquí su <main> con sus clases de siempre -->
+    <a href="https://github.com/JkZeral/biblioteca_libros.git"
+       target="_blank"
+       rel="noopener noreferrer">
+        Ver proyecto en GitHub
+    </a>
+</footer>
+
 {% block content %}{% endblock %}
 
 {% block js %}{% endblock %}
